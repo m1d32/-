@@ -3,40 +3,96 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>圣诞雪夜</title>
+<meta name="theme-color" content="#0a1024">
+<title>圣诞雪夜 · M1d32 的小站</title>
 <style>
-  header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
-  header h1 { margin: 0; font-size: 20px; }
-  header small { color: var(--dsh-text-3); font-variant-numeric: tabular-nums; }
-  canvas { display: block; width: 100%; aspect-ratio: 6 / 5; background: var(--dsh-surface);
-           border: 1px solid var(--dsh-border); border-radius: var(--dsh-radius);
-           touch-action: manipulation; }
-  .bless { min-height: 21px; margin: 10px 2px 8px; color: var(--dsh-text-2); font-size: 14px; text-align: center; }
+  :root {
+    color-scheme: dark;
+    --dsh-surface: #0a1024;
+    --dsh-accent: #2ea36a;
+    --dsh-on-accent: #ffd66b;
+    --dsh-warning: #ffae5c;
+    --dsh-success: #ff6f7d;
+    --dsh-text: #eef3ff;
+    --dsh-text-2: #c6d2f0;
+    --dsh-text-3: #8596be;
+    --dsh-border: #b8c9f2;
+    --dsh-radius: 14px;
+    --dsh-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { min-height: 100%; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; justify-content: center;
+    font-family: var(--dsh-font); color: var(--dsh-text);
+    padding: clamp(16px, 4vw, 40px) clamp(12px, 4vw, 24px);
+    background:
+      radial-gradient(1200px 700px at 78% -12%, rgba(96, 126, 228, .30), transparent 62%),
+      radial-gradient(900px 600px at 8% 108%, rgba(46, 163, 106, .16), transparent 60%),
+      linear-gradient(180deg, #04071a 0%, #091228 55%, #0e1731 100%);
+    background-attachment: fixed;
+  }
+  .page { width: min(760px, 100%); display: flex; flex-direction: column; }
+  header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 4px 12px; }
+  header h1 { margin: 0; font-size: clamp(22px, 5.6vw, 30px); font-weight: 800; letter-spacing: .04em; text-shadow: 0 2px 24px rgba(140, 170, 255, .35); }
+  header small { color: var(--dsh-text-3); font-variant-numeric: tabular-nums; font-size: 13px; }
+  .card {
+    padding: 12px; border-radius: 22px;
+    background: rgba(9, 15, 35, .58);
+    border: 1px solid rgba(184, 201, 242, .16);
+    box-shadow: 0 28px 80px rgba(0, 0, 0, .5);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  }
+  canvas {
+    display: block; width: 100%; aspect-ratio: 6 / 5;
+    background: var(--dsh-surface);
+    border: 1px solid rgba(184, 201, 242, .18); border-radius: var(--dsh-radius);
+    touch-action: manipulation; cursor: pointer;
+  }
+  .bless { min-height: 21px; margin: 12px 4px 10px; color: var(--dsh-text-2); font-size: 14px; line-height: 1.6; text-align: center; }
   .row { display: flex; gap: 8px; }
-  .row > button { flex: 1; min-height: 44px; padding: 0 6px; }
-  button.ghost { background: transparent; color: var(--dsh-text);
-                 box-shadow: inset 0 0 0 1px var(--dsh-border); }
+  .row > button { flex: 1; min-height: 46px; padding: 0 8px; }
+  button {
+    font: inherit; width: 100%; border: 0; border-radius: 12px; cursor: pointer;
+    background: linear-gradient(135deg, #ffe3a6, #f3bf5c); color: #1b1f33; font-weight: 700;
+    transition: transform .15s ease, filter .15s ease;
+  }
+  button:hover { filter: brightness(1.04); }
+  button:active { transform: translateY(1px); }
+  button.ghost { background: rgba(255, 255, 255, .05); color: var(--dsh-text); box-shadow: inset 0 0 0 1px rgba(184, 201, 242, .28); }
   .panel { display: flex; gap: 8px; margin-top: 8px; }
   .panel[hidden] { display: none; }
-  .panel input { flex: 1; min-width: 0; min-height: 44px; font-size: 15px;
-                 background: var(--dsh-surface); color: var(--dsh-text);
-                 border: 1px solid var(--dsh-border); border-radius: var(--dsh-radius); padding: 0 12px; }
-  .panel button { flex: 0 0 auto; min-height: 44px; padding: 0 18px; }
+  .panel input {
+    flex: 1; min-width: 0; min-height: 46px; font: inherit; font-size: 15px;
+    background: var(--dsh-surface); color: var(--dsh-text);
+    border: 1px solid rgba(184, 201, 242, .24); border-radius: 12px; padding: 0 12px;
+  }
+  .panel input::placeholder { color: var(--dsh-text-3); }
+  .panel input:focus { outline: 2px solid rgba(246, 199, 107, .55); outline-offset: 1px; }
+  .panel button { flex: 0 0 auto; min-height: 46px; padding: 0 18px; }
+  .foot { margin: 16px 0 0; text-align: center; font-size: 12px; color: var(--dsh-text-3); }
+  .foot a { color: var(--dsh-text-2); text-decoration: none; }
+  .foot a:hover { text-decoration: underline; }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
 </head>
 <body>
-<header><h1>圣诞雪夜</h1><small id="count">还没摇过</small></header>
-<canvas id="c" aria-label="夜晚的雪山、小屋和圣诞树，雪在飘。点一下摇动雪球"></canvas>
-<p class="bless" id="bless">点一下雪球，或者按下面的按钮，把雪摇起来。</p>
-<div class="row">
-  <button id="shakeBtn" type="button">摇一摇</button>
-  <button id="wishBtn" type="button" class="ghost">许个愿</button>
-  <button id="soundBtn" type="button" class="ghost">音乐 关</button>
-</div>
-<div class="panel" id="wishPanel" hidden>
-  <input id="wishInput" type="text" maxlength="20" autocomplete="off" placeholder="写一句愿望，挂到树上" aria-label="愿望">
-  <button id="wishSave" type="button">挂上</button>
+<div class="page">
+  <header><h1>圣诞雪夜</h1><small id="count">还没摇过</small></header>
+  <div class="card">
+    <canvas id="c" aria-label="夜晚的雪山、小屋和圣诞树，雪在飘。点一下摇动雪球"></canvas>
+    <p class="bless" id="bless">点一下雪球，或者按下面的按钮，把雪摇起来。</p>
+    <div class="row">
+      <button id="shakeBtn" type="button">摇一摇</button>
+      <button id="wishBtn" type="button" class="ghost">许个愿</button>
+      <button id="soundBtn" type="button" class="ghost">音乐 关</button>
+    </div>
+    <div class="panel" id="wishPanel" hidden>
+      <input id="wishInput" type="text" maxlength="20" autocomplete="off" placeholder="写一句愿望，挂到树上" aria-label="愿望">
+      <button id="wishSave" type="button">挂上</button>
+    </div>
+  </div>
+  <p class="foot"><a href="index.html">← 回到小站</a></p>
 </div>
 <script>
 (() => {
@@ -190,7 +246,7 @@
     g.fillStyle = alpha(colors.border, 0.82);
     g.fillRect(px, baseY - h, w, h);
     // 屋顶
-    g.fillStyle = alpha(colors.accent, 0.82);
+    g.fillStyle = alpha(colors.text3, 0.92);
     g.beginPath();
     g.moveTo(px - w * 0.12, baseY - h);
     g.lineTo(px + w + w * 0.12, baseY - h);
